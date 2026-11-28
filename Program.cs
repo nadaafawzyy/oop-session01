@@ -23,39 +23,67 @@ b) Improvements using private fields and public properties:
 
 //Part 02 : Practical
 
-
-using DocumentFormat.OpenXml.Bibliography;
-
-DeliveryAddress address01 = new DeliveryAddress
+using oop_session01;
+void separator()
 {
-    City = "alex",
-    Street="sharawy",
-    BuildingNumber=50
-};
-
-DeliveryAddress address02 = new DeliveryAddress
-{
-    City = "Cairo",
-    Street = "Tahrir Street",
-    BuildingNumber = 15
-};
-
-
-
-struct DeliveryAddress
-{
-    public string City { get; set; }
-    public string Street { get; set; }
-    public int BuildingNumber { get; set; }
-
-    public DeliveryAddress(string city, string street, int buildingNumber)
-    {
-        City = city;
-        Street = street;
-        BuildingNumber = buildingNumber;
-    }
-    public string GetFullAddress()
-    {
-        return ($"the Address: {BuildingNumber},{Street},{City}");
-    }
+    Console.WriteLine("#############################");
 }
+
+
+
+
+
+
+
+
+//##### Question 1 ######
+
+DeliveryAddress address01 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+DeliveryAddress address02 = address01;
+address02.City = "Alex";
+
+Console.WriteLine($"Original Address: {address01.GetFullAddress()}");
+Console.WriteLine($"Copied Address: {address02.GetFullAddress()}");
+separator();
+
+
+
+
+
+//##### Question 2 ######
+
+Shipment ship01 = new Shipment()
+{
+    Weight = 100,
+
+};
+Console.WriteLine(ship01.EstimatedCost);
+separator();
+
+
+
+
+
+//##### Question 4 ######
+
+ship01.PrintShipment();
+separator();
+
+
+
+//##### Question 5 ######
+
+DeliveryCenter center = new DeliveryCenter();
+center.AddShipment(new Shipment("SH-101"));
+Console.WriteLine(center[0]?.TrackingCode);
+Console.WriteLine(center["SH-101"]?.TrackingCode);
+Console.WriteLine(center[99] == null);
+separator();
+separator();
+
+
+
+
+
+//##### Question 6 ######
+
