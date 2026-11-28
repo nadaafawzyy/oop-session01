@@ -52,13 +52,13 @@ separator();
 
 //##### Question 2 ######
 
-Shipment ship01 = new Shipment()
-{
-    Weight = 100,
+//Shipment ship01 = new Shipment()
+//{
+//    Weight = 100,
 
-};
-Console.WriteLine(ship01.EstimatedCost);
-separator();
+//};
+//Console.WriteLine(ship01.EstimatedCost);
+//separator();
 
 
 
@@ -66,24 +66,77 @@ separator();
 
 //##### Question 4 ######
 
-ship01.PrintShipment();
-separator();
+//ship01.PrintShipment();
+//separator();
 
 
 
 //##### Question 5 ######
 
-DeliveryCenter center = new DeliveryCenter();
-center.AddShipment(new Shipment("SH-101"));
-Console.WriteLine(center[0]?.TrackingCode);
-Console.WriteLine(center["SH-101"]?.TrackingCode);
-Console.WriteLine(center[99] == null);
-separator();
-separator();
+//DeliveryCenter center01 = new DeliveryCenter();
+//center01.AddShipment(new Shipment("SH-100"));
+//Console.WriteLine(center01[0]?.TrackingCode);
+//Console.WriteLine(center01["SH-101"]?.TrackingCode);
+//Console.WriteLine(center01[99] == null);
+//separator();
+//separator();
+//separator();
 
 
 
 
 
 //##### Question 6 ######
+DeliveryCenter center02 = new DeliveryCenter();
+for (int i = 1; i <= 3; i++)
+{
+    Console.WriteLine($"Enter Shipment {i} Data");
 
+    Console.Write("Tracking Code: ");
+    string trackingCode = Console.ReadLine() ?? "";
+
+    Console.Write("Description: ");
+    string description = Console.ReadLine() ?? "";
+
+    Console.Write("Weight: ");
+    int weight = int.Parse(Console.ReadLine() ?? "0");
+
+    Console.Write("Delivery Fee: ");
+    decimal fee = decimal.Parse(Console.ReadLine()  ?? "0");
+
+    Console.Write("City: ");
+    string city = Console.ReadLine() ?? "";
+
+    Console.Write("Street: ");
+    string street = Console.ReadLine() ?? "";
+
+    Console.Write("Building Number: ");
+    int building = int.Parse(Console.ReadLine() ?? "0");
+
+    DeliveryAddress destination = new DeliveryAddress(city, street, building);
+    Shipment newShipment = new Shipment(trackingCode, description, weight, fee, destination);
+
+    if (center02.AddShipment(newShipment))
+        Console.WriteLine("Shipment added successfully.");
+    else
+        Console.WriteLine("Delivery center is full.");
+    separator();
+
+
+}
+Console.WriteLine("--- All Shipments ---");
+for (int i = 0; i < 3; i++)
+{
+    center02[i]?.PrintShipment();
+    separator();
+}
+
+Console.Write("Enter a tracking code to search: ");
+string searchCode = Console.ReadLine() ?? "";
+
+Shipment? foundShipment = center02[searchCode];
+
+if (foundShipment != null)
+    Console.WriteLine($"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
+else
+    Console.WriteLine("Shipment not found.");

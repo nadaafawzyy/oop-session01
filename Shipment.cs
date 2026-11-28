@@ -10,13 +10,8 @@ namespace oop_session01
     // classes in OOP Session 02
     class Shipment
     {
-        private string? _trackingCode
-        {
-            get => field = "UNKNOWN";
-            set;
-            // get-only, no set
-        }
-        public string TrackingCode => _trackingCode;   // public, read-only outside
+        private string _trackingCode = "SH-101";
+        public string TrackingCode => _trackingCode;
 
         private string _description = "Unknown";
         public string Description
@@ -40,12 +35,12 @@ namespace oop_session01
         private decimal _deliveryFee = 50;
         public decimal DeliveryFee
         {
-            get => field;
+            get => _deliveryFee;
             private set
             {
-                if (field > 0)
+                if (value > 0)
                 {
-                    field = value;
+                    _deliveryFee = value;
                 }
             }
         }
@@ -69,20 +64,21 @@ namespace oop_session01
             if (!string.IsNullOrWhiteSpace(trackingCode))
                 _trackingCode = trackingCode;
         }
-        public Shipment(string _trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination)
+        public Shipment(string trackingCode, string description, int weight, decimal deliveryFee, DeliveryAddress destination)
         {
-            Description = "Unknown";
-            Weight = 1;
-            DeliveryFee = 50;
-            this._trackingCode = _trackingCode;
-            Destination = new DeliveryAddress("Unknown", "Unknown", 0);
+            if (!string.IsNullOrWhiteSpace(trackingCode))
+                _trackingCode = trackingCode;
 
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
         }
 
 
 
 
-     //##########Q4###########
+        //##########Q4###########
         public Shipment()
         {
         }
